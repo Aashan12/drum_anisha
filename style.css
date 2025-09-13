@@ -13,6 +13,7 @@
   --gradient-primary: linear-gradient(135deg, #c0392b, #a93226);
   --gradient-secondary: linear-gradient(135deg, #f5e6cc, #e6d7b2);
   --gradient-accent: linear-gradient(135deg, #2c2c2c, #3c3c3c);
+  --gradient-green: linear-gradient(135deg, #27ae60, #219653); /* New green gradient for Current status */
 }
 
 /* Global Reset */
@@ -461,7 +462,7 @@ section {
 }
 
 .status-current {
-  background: var(--gradient-primary);
+  background: var(--gradient-green); /* Changed to green gradient */
   color: var(--secondary-color);
 }
 
