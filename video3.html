@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Performance - Istris | Anisha Nagarkoti</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Video Page Specific Styles */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(26, 26, 26, 0.95);
+      backdrop-filter: blur(15px);
+      padding: 1rem 1.5rem;
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    .back-link {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(0.9rem, 2vw, 1rem);
+      font-weight: 600;
+      color: var(--secondary-color);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .back-link:hover {
+      color: var(--primary-color);
+      transform: translateX(-5px);
+    }
+
+    .back-link::before {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gradient-primary);
+      transition: width 0.3s ease;
+    }
+
+    .back-link:hover::before {
+      width: 100%;
+    }
+
+    .video-page {
+      padding: clamp(80px, 10vw, 100px) 1.5rem;
+      max-width: 1400px;
+      margin: 0 auto;
+      text-align: center;
+      animation: fadeIn 1s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .video-page h1 {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900;
+      color: var(--secondary-color);
+      margin-bottom: 1rem;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 20px rgba(192, 57, 43, 0.3);
+    }
+
+    .video-desc {
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .full-video {
+      width: 100%;
+      max-width: 1000px;
+      height: auto;
+      max-height: 60vh;
+      object-fit: contain;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .full-video:hover {
+      transform: scale(1.02);
+      box-shadow: 0 20px 50px rgba(192, 57, 43, 0.3);
+    }
+
+    /* Dynamic loading animation for video */
+    .full-video[loading] {
+      opacity: 0;
+      animation: videoLoad 0.5s ease-in forwards;
+    }
+
+    @keyframes videoLoad {
+      to { opacity: 1; }
+    }
+
+    /* Mobile-specific styles */
+    @media (max-width: 768px) {
+      header {
+        padding: 1rem;
+      }
+
+      .back-link {
+        font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+      }
+
+      .video-page {
+        padding: clamp(60px, 8vw, 80px) 1rem;
+      }
+
+      .video-page h1 {
+        font-size: clamp(1.5rem, 4vw, 2rem);
+      }
+
+      .video-desc {
+        font-size: clamp(0.9rem, 2vw, 1rem);
+      }
+
+      .full-video {
+        max-height: 50vh;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .video-page h1 {
+        font-size: clamp(1.2rem, 3.5vw, 1.6rem);
+      }
+
+      .video-desc {
+        font-size: clamp(0.85rem, 2vw, 0.9rem);
+      }
+
+      .full-video {
+        max-height: 40vh;
+      }
+    }
+
+    /* Accessibility: Keyboard navigation */
+    .keyboard-navigation .back-link:focus,
+    .keyboard-navigation .full-video:focus {
+      outline: 3px solid var(--primary-color);
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="back-link">← Back to Home</a>
+  </header>
+  <main class="video-page">
+    <h1>Live Performance - Istris</h1>
+    <p class="video-desc">Latest performance with Nepal's all-female band Istris at a local venue.</p>
+    <video class="full-video" controls autoplay muted>
+      <source src="assets/record.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </main>
+</body>
+</html>
